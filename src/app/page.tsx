@@ -1,5 +1,14 @@
 import Link from "next/link";
-import { ArrowRight, BarChart3, Check, Clock3, PhoneCall, ShieldCheck, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  BarChart3,
+  Check,
+  Clock3,
+  PhoneCall,
+  ShieldCheck,
+  Sparkles,
+  Star,
+} from "lucide-react";
 
 const highlights = [
   {
@@ -58,6 +67,25 @@ const steps = [
   },
 ];
 
+const stats = [
+  { label: "Avg lift over list", value: "+6.8%" },
+  { label: "Days to first offer", value: "7.4" },
+  { label: "Seller NPS", value: "92" },
+  { label: "Buyer matches", value: "18" },
+];
+
+const testimonials = [
+  {
+    quote:
+      "This felt like an App Store-quality experience. I knew my price band and buyers in the first call—no pressure, just clarity.",
+    name: "Rachel D., seller in Malibu",
+  },
+  {
+    quote: "The AI updates kept us ahead of price cuts nearby. We launched Thursday and had 3 offers by Sunday.",
+    name: "Leon T., Brooklyn brownstone",
+  },
+];
+
 export default function Home() {
   return (
     <div className="relative min-h-screen w-full overflow-hidden text-white">
@@ -66,7 +94,37 @@ export default function Home() {
         <div className="absolute right-12 top-48 h-72 w-72 rounded-full bg-gradient-to-br from-[rgba(124,58,237,0.32)] to-[rgba(15,23,42,0.9)] blur-3xl" />
       </div>
 
-      <header className="section-max mx-auto flex flex-col gap-4 px-6 pb-14 pt-12 lg:px-10">
+      <header className="section-max mx-auto flex flex-col gap-4 px-6 pb-14 pt-8 lg:px-10">
+        <div className="flex items-center justify-between rounded-full border border-white/10 bg-black/30 px-4 py-3 backdrop-blur">
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--color-brand)]/20 text-[var(--color-brand)]">
+              <Sparkles className="h-4 w-4" />
+            </div>
+            <div>
+              <p className="text-sm font-semibold">SellSmart AI</p>
+              <p className="text-[11px] uppercase tracking-[0.25em] text-white/60">Seller strategy platform</p>
+            </div>
+          </div>
+          <div className="hidden items-center gap-3 text-sm font-semibold text-white/80 sm:flex">
+            <Link href="#pricing" className="rounded-full px-3 py-2 hover:bg-white/5">
+              Product
+            </Link>
+            <Link href="#cta" className="rounded-full px-3 py-2 hover:bg-white/5">
+              Demo
+            </Link>
+            <Link href="#trust" className="rounded-full px-3 py-2 hover:bg-white/5">
+              Proof
+            </Link>
+            <Link
+              href="#cta"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-semibold text-slate-900 transition hover:-translate-y-0.5"
+            >
+              Start free demo
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </div>
+
         <div className="flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-white/80 backdrop-blur">
           <Sparkles className="h-4 w-4 text-[var(--color-brand)]" />
           <span>Premium seller experience powered by SellSmart AI</span>
@@ -161,7 +219,22 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="section-max mx-auto flex flex-col gap-16 px-6 pb-24 lg:px-10">
+      <main className="section-max mx-auto flex flex-col gap-16 px-6 pb-28 lg:px-10">
+        <section className="glass shadow-glow flex flex-col gap-6 rounded-3xl border border-white/10 p-6" id="trust">
+          <div className="flex flex-wrap items-center gap-3">
+            <Star className="h-4 w-4 text-amber-300" />
+            <p className="text-sm text-white/70">Loved by modern listing teams</p>
+          </div>
+          <div className="grid gap-3 md:grid-cols-4">
+            {stats.map((stat) => (
+              <div key={stat.label} className="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <p className="text-xs uppercase tracking-[0.25em] text-white/50">{stat.label}</p>
+                <p className="text-2xl font-semibold">{stat.value}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <section className="card-grid">
           {highlights.map((item) => (
             <div key={item.title} className="glass rounded-2xl border border-white/10 p-5 shadow-lg shadow-black/20">
@@ -321,6 +394,15 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <section className="grid gap-4 md:grid-cols-2">
+          {testimonials.map((t) => (
+            <div key={t.name} className="glass rounded-3xl border border-white/10 p-6">
+              <p className="text-lg font-semibold leading-relaxed text-white/90">“{t.quote}”</p>
+              <p className="mt-3 text-sm text-white/60">{t.name}</p>
+            </div>
+          ))}
+        </section>
       </main>
 
       <footer className="section-max mx-auto flex flex-col gap-3 px-6 pb-10 text-sm text-white/60 lg:px-10">
@@ -330,6 +412,20 @@ export default function Home() {
         </div>
         <p>SellSmart AI — data-led seller strategy for modern listings.</p>
       </footer>
+
+      <div className="fixed bottom-4 left-1/2 z-40 flex w-[92%] max-w-xl -translate-x-1/2 items-center justify-between rounded-full border border-white/10 bg-black/70 px-4 py-3 text-sm backdrop-blur lg:hidden">
+        <div>
+          <p className="text-xs uppercase tracking-[0.18em] text-white/50">Ready to see it live?</p>
+          <p className="text-sm font-semibold">Book a 10-min demo</p>
+        </div>
+        <Link
+          href="#cta"
+          className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-semibold text-slate-900"
+        >
+          Start
+          <ArrowRight className="h-4 w-4" />
+        </Link>
+      </div>
     </div>
   );
 }
